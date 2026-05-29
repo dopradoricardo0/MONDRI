@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MONDRI COLLECTION — Brand Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@100;200;300;400;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--ink:#0B0B0B;--deep:#131313;--layer:#1A1A1A;--silver:#C4CAD2;--shi:#DCDFE5;--slo:#6E747E;--navy:#1A3456;--nhi:#26487A;--ivory:#F3F1EC;--ivd:#E8E5DE;--stone:#8A8880;--rd:rgba(196,202,210,.09);--rl:rgba(26,52,86,.1);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--silver);font-family:'Montserrat',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:2px;}::-webkit-scrollbar-track{background:var(--ink);}::-webkit-scrollbar-thumb{background:var(--navy);}
+/* NAV */
+#nav{position:fixed;inset:0 0 auto;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3rem;transition:all .4s;}
+#nav.solid{background:rgba(11,11,11,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--rd);}
+.nbrand{font-size:.62rem;font-weight:300;letter-spacing:.55em;color:var(--silver);text-decoration:none;text-transform:uppercase;}
+.nlinks{display:flex;gap:2rem;}.nlinks a{font-size:.48rem;font-weight:300;letter-spacing:.28em;color:var(--slo);text-decoration:none;text-transform:uppercase;transition:color .3s;}
+.nlinks a:hover{color:var(--silver);}
+@media(max-width:768px){.nlinks{display:none;}#nav{padding:1rem 1.4rem;}}
+/* HERO */
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--ink);}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 48%,#161A20,var(--ink) 68%);}
+.hin{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2.4rem;text-align:center;padding:0 2rem;}
+.hmark{width:min(290px,66vw);opacity:0;animation:fu 1.1s .2s cubic-bezier(.16,1,.3,1) forwards;}
+.heye{font-size:.5rem;font-weight:300;letter-spacing:.65em;color:var(--slo);text-transform:uppercase;opacity:0;animation:fu 1.1s .65s cubic-bezier(.16,1,.3,1) forwards;}
+.htag{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2vw,1.5rem);font-weight:300;font-style:italic;color:var(--silver);opacity:0;animation:fu 1.1s .9s cubic-bezier(.16,1,.3,1) forwards;}
+.hscroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fu .8s 1.6s ease forwards;}
+.hscroll span{font-size:.44rem;letter-spacing:.4em;color:var(--slo);}
+.hbar{width:1px;height:34px;background:var(--rd);overflow:hidden;}
+.hbar::after{content:'';display:block;width:1px;height:100%;background:var(--slo);animation:sd 2.2s 1.8s ease-in-out infinite;}
+@keyframes sd{0%{transform:translateY(-100%);}60%{transform:translateY(100%);}100%{transform:translateY(100%);}}
+@keyframes fu{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+/* MARQUEE */
+.mq{overflow:hidden;padding:.9rem 0;border-top:1px solid var(--rd);border-bottom:1px solid var(--rd);}
+.mqt{display:flex;width:max-content;animation:mqa 30s linear infinite;}
+.mqr .mqt{animation-direction:reverse;}
+.mqi{font-size:.5rem;letter-spacing:.45em;color:var(--slo);font-weight:300;padding:0 2.2rem;text-transform:uppercase;white-space:nowrap;}
+@keyframes mqa{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+/* LAYOUT */
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(5rem,9vw,9rem) clamp(1.8rem,5vw,5rem);}
+.sl{font-size:.5rem;font-weight:400;letter-spacing:.5em;text-transform:uppercase;color:var(--slo);margin-bottom:.75rem;display:flex;align-items:center;gap:.65rem;}
+.sl::before{content:'';width:20px;height:1px;background:currentColor;flex-shrink:0;}
+.td{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,4.5vw,4rem);font-weight:300;color:var(--shi);line-height:1.08;margin-bottom:1.8rem;}
+.tl{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,4.5vw,4rem);font-weight:300;color:#1A1A1A;line-height:1.08;margin-bottom:1.8rem;}
+/* REVEAL */
+.r{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.r.on{opacity:1;transform:none;}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}.d5{transition-delay:.40s;}
+/* LOGO MARKS */
+#marks{background:var(--ink);}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2.5rem;}
+@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
+.mpanel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 3rem;gap:1.8rem;}
+.mpname{font-size:.47rem;letter-spacing:.4em;text-transform:uppercase;font-weight:300;}
+.mpd{background:#0B0B0B;border:1px solid var(--rd);}.mpd .mpname{color:var(--slo);}
+.mpg{background:#141414;border:1px solid var(--rd);}.mpg .mpname{color:var(--slo);}
+.mpi{background:var(--ivory);}.mpi .mpname{color:var(--stone);}
+.mpn{background:var(--navy);}.mpn .mpname{color:rgba(196,202,210,.4);}
+/* ESSENCE */
+#essence{background:var(--deep);}
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rd);margin-top:2.5rem;}
+@media(max-width:680px){.egrid{grid-template-columns:1fr;}}
+.ec{padding:2.5rem 2rem;border-right:1px solid var(--rd);}
+.ec:last-child{border-right:none;}
+.en{font-size:.46rem;letter-spacing:.3em;color:var(--slo);margin-bottom:1.5rem;}
+.ew{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:400;color:var(--shi);margin-bottom:.7rem;}
+.ed{font-size:.68rem;font-weight:300;color:var(--slo);line-height:1.75;}
+/* PALETTE */
+#palette{background:var(--ivory);}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rl);margin-top:2.5rem;}
+@media(max-width:880px){.pgrid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:500px){.pgrid{grid-template-columns:repeat(2,1fr);}}
+.sw{border-right:1px solid var(--rl);}.sw:last-child{border-right:none;}
+.swc{height:140px;}.swi{padding:.85rem 1rem;border-top:1px solid var(--rl);}
+.swn{font-size:.6rem;font-weight:500;color:#1A1A1A;margin-bottom:.15rem;}
+.swh{font-size:.55rem;font-weight:300;color:var(--stone);}
+.swr{font-size:.47rem;color:var(--navy);margin-top:.2rem;}
+/* TYPOGRAPHY */
+#typo{background:var(--ink);}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2.5rem;}
+@media(max-width:680px){.tgrid{grid-template-columns:1fr;}}
+.tp{padding:3rem;background:var(--deep);}
+.tmeta{font-size:.48rem;letter-spacing:.35em;text-transform:uppercase;color:var(--slo);margin-bottom:1.8rem;}
+.tsep{width:100%;height:1px;background:var(--rd);margin:1.4rem 0;}
+.tuse{font-size:.65rem;font-weight:300;color:var(--slo);line-height:1.75;}
+/* APPLICATIONS BASE */
+#apps{background:var(--ivory);}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2.5rem;}
+@media(max-width:850px){.agrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.agrid{grid-template-columns:1fr;}}
+.ac{background:var(--ivd);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .4s;}
+.ac:hover{background:#DDDAD2;}
+.acl{position:absolute;bottom:1rem;left:1.4rem;font-size:.47rem;letter-spacing:.28em;text-transform:uppercase;color:var(--stone);}
+
+/* ═══════════════════════════════════════════════
+   INSTAGRAM SECTION — EXPANDED
+═══════════════════════════════════════════════ */
+#instagram{background:var(--ink);}
+/* Main layout */
+.ig-layout{display:grid;grid-template-columns:260px 1fr;gap:3.5rem;margin-top:3rem;align-items:start;}
+@media(max-width:960px){.ig-layout{grid-template-columns:1fr;}}
+/* Phone frame */
+.ig-phone{width:260px;background:#0A0A0A;border:2.5px solid rgba(196,202,210,.15);border-radius:30px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.03);position:relative;flex-shrink:0;margin:0 auto;}
+.ig-notch{height:12px;background:#0F0F0F;display:flex;align-items:center;justify-content:space-between;padding:0 14px;}
+/* IG profile */
+.ig-prof{padding:12px 14px 8px;}
+.ig-av{width:42px;height:42px;border-radius:50%;border:2px solid var(--nhi);padding:2px;display:flex;align-items:center;justify-content:center;background:#111;flex-shrink:0;}
+.ig-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:8px;gap:4px;}
+.ig-stn{font-size:9px;font-weight:600;color:#E8E5E0;line-height:1.2;}
+.ig-stl{font-size:6px;font-weight:300;color:#6E747E;}
+.ig-bio{font-size:6.5px;color:#8A8880;line-height:1.5;margin-top:5px;}
+.ig-btn{margin:6px 14px;padding:4px;background:var(--navy);text-align:center;border-radius:3px;}
+/* Stories row */
+.ig-stories-row{display:flex;gap:8px;padding:8px 12px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.04);}
+.ig-sc{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.ig-sr{width:36px;height:36px;border-radius:50%;padding:2px;display:flex;align-items:center;justify-content:center;}
+.ig-sr.active{background:linear-gradient(135deg,#1A3456,#264878);}
+.ig-sr.idle{background:rgba(196,202,210,.08);}
+.ig-sinner{width:100%;height:100%;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;}
+.ig-sl{font-size:5px;color:#6E747E;letter-spacing:.03em;}
+/* Grid */
+.ig-g9{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;}
+.ig-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+/* Post cards (larger, editorial) */
+.posts-right{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:680px){.posts-right{grid-template-columns:1fr;}}
+.pcrd{aspect-ratio:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.pcrd-lbl{position:absolute;bottom:0;left:0;right:0;padding:.65rem .9rem;font-size:.44rem;letter-spacing:.28em;text-transform:uppercase;}
+/* Stories strip */
+.stories-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem;}
+@media(max-width:680px){.stories-strip{grid-template-columns:1fr 1fr;}}
+.story-frame{aspect-ratio:9/16;max-height:340px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+/* Highlights row */
+.hl-row{display:flex;gap:1.5rem;margin-top:2.5rem;flex-wrap:wrap;}
+.hlc{display:flex;flex-direction:column;align-items:center;gap:.6rem;}
+.hlr{width:64px;height:64px;border-radius:50%;padding:2.5px;display:flex;align-items:center;justify-content:center;}
+.hlinner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.hln{font-size:.44rem;letter-spacing:.1em;color:var(--slo);text-transform:uppercase;}
+/* Caption guide */
+.caption-box{padding:2rem;background:var(--layer);border:1px solid var(--rd);margin-top:1.5rem;}
+
+/* ═══════════════════════════════════════════════
+   VESTUÁRIO SECTION — EXPANDED
+═══════════════════════════════════════════════ */
+#vestuario{background:var(--ivory);}
+/* Shirt row */
+.shirt-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2.5rem;}
+@media(max-width:900px){.shirt-row{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.shirt-row{grid-template-columns:1fr;}}
+.scard{background:var(--ivd);display:flex;flex-direction:column;align-items:center;padding:2.5rem 1.5rem 4rem;position:relative;transition:background .4s;overflow:hidden;}
+.scard:hover{background:#DDDAD2;}
+.scard-lbl{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.4rem;background:var(--ivory);border-top:1px solid var(--rl);}
+.scard-name{font-size:.58rem;font-weight:500;color:#1A1A1A;letter-spacing:.05em;}
+.scard-sub{font-size:.5rem;font-weight:300;color:var(--stone);margin-top:.15rem;}
+/* Detail row */
+.detail-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;}
+@media(max-width:720px){.detail-row{grid-template-columns:1fr;}}
+.dcard{background:var(--ivd);padding:3rem 2.5rem;display:flex;gap:2.5rem;align-items:flex-start;flex-wrap:wrap;position:relative;}
+/* Placement items */
+.plc{display:flex;flex-direction:column;gap:1rem;flex:1;min-width:180px;}
+.plc-row{display:flex;gap:.9rem;align-items:flex-start;padding-bottom:1rem;border-bottom:1px solid var(--rl);}
+.plc-row:last-child{border-bottom:none;padding-bottom:0;}
+.plc-icon{width:36px;height:36px;border:1px solid var(--rl);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--ivory);}
+.plc-name{font-size:.6rem;font-weight:500;color:#1A1A1A;margin-bottom:.2rem;}
+.plc-desc{font-size:.55rem;font-weight:300;color:var(--stone);line-height:1.6;}
+/* Labels strip */
+.label-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px;}
+@media(max-width:680px){.label-strip{grid-template-columns:repeat(2,1fr);}}
+.label-card{background:var(--ivd);padding:2.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;position:relative;aspect-ratio:1;}
+.label-card-name{position:absolute;bottom:1rem;left:1.2rem;font-size:.47rem;letter-spacing:.25em;text-transform:uppercase;color:var(--stone);}
+/* Print techniques */
+.print-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px;}
+@media(max-width:680px){.print-grid{grid-template-columns:repeat(2,1fr);}}
+.pt{padding:2rem;background:var(--layer);}
+.pt-n{font-size:.6rem;font-weight:500;color:var(--shi);margin-bottom:.4rem;}
+.pt-d{font-size:.6rem;font-weight:300;color:var(--slo);line-height:1.6;}
+/* VOICE */
+#voice{background:var(--ink);}
+.vlist{margin-top:3.5rem;display:flex;flex-direction:column;}
+.vi{padding:2.2rem 0;border-bottom:1px solid var(--rd);display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;position:relative;overflow:hidden;}
+.vi-bar{position:absolute;bottom:-1px;left:0;width:0;height:1px;background:var(--slo);transition:width .7s cubic-bezier(.16,1,.3,1);}
+.vi:hover .vi-bar{width:100%;}
+.vi-t{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:300;color:var(--shi);line-height:1.08;}
+.vi-s{font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:var(--slo);max-width:220px;text-align:right;font-weight:300;line-height:1.9;flex-shrink:0;}
+@media(max-width:600px){.vi-s{display:none;}}
+/* CLOSING */
+#closing{min-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0D0D0D;text-align:center;padding:5rem 2rem;}
+.cl-mark{width:min(230px,55vw);margin-bottom:3rem;}
+.cl-rule{width:30px;height:1px;background:var(--slo);opacity:.3;margin:2rem auto;}
+.cl-phrase{font-family:'Cormorant Garamond',serif;font-size:clamp(.8rem,1.4vw,1rem);font-weight:300;font-style:italic;color:var(--slo);letter-spacing:.12em;line-height:1.9;}
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid var(--rd);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.ftl{font-size:.55rem;letter-spacing:.4em;color:var(--slo);font-weight:300;}
+.ftr{font-size:.47rem;letter-spacing:.15em;color:rgba(110,116,126,.4);}
+@media(max-width:600px){footer{padding:1.4rem;flex-direction:column;gap:.5rem;text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#hero" class="nbrand">MONDRI COLLECTION</a>
+  <div class="nlinks">
+    <a href="#marks">Logo</a>
+    <a href="#palette">Cores</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#vestuario">Vestuário</a>
+    <a href="#voice">Marca</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg"></div>
+  <div class="hin">
+    <div class="hmark">
+      <svg viewBox="0 0 300 270" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+        <defs>
+          <linearGradient id="hsg" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#DCDFE5"/><stop offset="55%" stop-color="#9AA2AE"/><stop offset="100%" stop-color="#C4CAD2"/></linearGradient>
+          <linearGradient id="hng" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#264878"/><stop offset="100%" stop-color="#172E52"/></linearGradient>
+          <linearGradient id="hwt" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#D8DDE4"/><stop offset="50%" stop-color="#B8BEC8"/><stop offset="100%" stop-color="#7A8290"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="30" height="210" fill="url(#hsg)"/>
+        <polygon points="30,0 102,0 150,180 116,180" fill="url(#hsg)"/>
+        <polygon points="198,0 270,0 184,180 150,180" fill="url(#hng)"/>
+        <rect x="270" y="0" width="30" height="210" fill="url(#hng)"/>
+        <text x="150" y="242" font-family="'Montserrat',sans-serif" font-size="46" font-weight="300" letter-spacing="12" text-anchor="middle" fill="url(#hwt)">MONDRI</text>
+        <line x1="36" y1="258" x2="88" y2="258" stroke="#3A5C88" stroke-width="0.8"/>
+        <text x="150" y="263" font-family="'Montserrat',sans-serif" font-size="9" font-weight="300" letter-spacing="6" text-anchor="middle" fill="#5A6880">COLLECTION</text>
+        <line x1="212" y1="258" x2="264" y2="258" stroke="#3A5C88" stroke-width="0.8"/>
+      </svg>
+    </div>
+    <p class="heye">Luxury Lifestyle · Premium Import · Est. 2024</p>
+    <p class="htag">"Silêncio é a declaração mais poderosa de uma marca de luxo."</p>
+  </div>
+  <div class="hscroll"><span>Scroll</span><div class="hbar"></div></div>
+</section>
+
+<div class="mq"><div class="mqt"><span class="mqi">MONDRI COLLECTION</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">PREMIUM GLOBAL STORE</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">SELECTED LIFESTYLE</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">MODERN LUXURY</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">BEYOND FASHION</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">MONDRI COLLECTION</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">PREMIUM GLOBAL STORE</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">SELECTED LIFESTYLE</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">MODERN LUXURY</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">BEYOND FASHION</span><span class="mqi" style="opacity:.3">·</span></div></div>
+
+<!-- LOGOS -->
+<section id="marks"><div class="wrap">
+  <div class="sl r">01 — Sistema de Logo</div><h2 class="td r">O Símbolo<br>em Quatro Contextos</h2>
+  <div class="mgrid">
+    <div class="mpanel mpd r d1">
+      <svg viewBox="0 0 300 270" style="width:min(210px,70%);height:auto;"><defs><linearGradient id="g1s" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#DCDFE5"/><stop offset="55%" stop-color="#9AA2AE"/><stop offset="100%" stop-color="#C4CAD2"/></linearGradient><linearGradient id="g1n" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#264878"/><stop offset="100%" stop-color="#172E52"/></linearGradient><linearGradient id="g1t" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#D8DDE4"/><stop offset="50%" stop-color="#B8BEC8"/><stop offset="100%" stop-color="#7A8290"/></linearGradient></defs><rect x="0" y="0" width="30" height="210" fill="url(#g1s)"/><polygon points="30,0 102,0 150,180 116,180" fill="url(#g1s)"/><polygon points="198,0 270,0 184,180 150,180" fill="url(#g1n)"/><rect x="270" y="0" width="30" height="210" fill="url(#g1n)"/><text x="150" y="242" font-family="'Montserrat',sans-serif" font-size="46" font-weight="300" letter-spacing="12" text-anchor="middle" fill="url(#g1t)">MONDRI</text><line x1="36" y1="258" x2="88" y2="258" stroke="#3A5C88" stroke-width="0.8"/><text x="150" y="263" font-family="'Montserrat',sans-serif" font-size="9" font-weight="300" letter-spacing="6" text-anchor="middle" fill="#5A6880">COLLECTION</text><line x1="212" y1="258" x2="264" y2="258" stroke="#3A5C88" stroke-width="0.8"/></svg>
+      <span class="mpname">Principal — Fundo Escuro</span>
+    </div>
+    <div class="mpanel mpi r d2">
+      <svg viewBox="0 0 300 270" style="width:min(210px,70%);height:auto;"><rect x="0" y="0" width="30" height="210" fill="#1E1E1E"/><polygon points="30,0 102,0 150,180 116,180" fill="#1E1E1E"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/><text x="150" y="242" font-family="'Montserrat',sans-serif" font-size="46" font-weight="300" letter-spacing="12" text-anchor="middle" fill="#1A1A1A">MONDRI</text><line x1="36" y1="258" x2="88" y2="258" stroke="#1A3456" stroke-width="0.8"/><text x="150" y="263" font-family="'Montserrat',sans-serif" font-size="9" font-weight="300" letter-spacing="6" text-anchor="middle" fill="#5A6070">COLLECTION</text><line x1="212" y1="258" x2="264" y2="258" stroke="#1A3456" stroke-width="0.8"/></svg>
+      <span class="mpname">Invertida — Fundo Claro</span>
+    </div>
+    <div class="mpanel mpg r d3">
+      <svg viewBox="0 0 300 270" style="width:min(210px,70%);height:auto;"><defs><linearGradient id="g3m" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#C4CAD2"/><stop offset="100%" stop-color="#5C6370"/></linearGradient></defs><rect x="0" y="0" width="30" height="210" fill="url(#g3m)"/><polygon points="30,0 102,0 150,180 116,180" fill="url(#g3m)"/><polygon points="198,0 270,0 184,180 150,180" fill="url(#g3m)" opacity=".6"/><rect x="270" y="0" width="30" height="210" fill="url(#g3m)" opacity=".6"/><text x="150" y="242" font-family="'Montserrat',sans-serif" font-size="46" font-weight="300" letter-spacing="12" text-anchor="middle" fill="#9AA2AE">MONDRI</text><line x1="36" y1="258" x2="88" y2="258" stroke="#4A5060" stroke-width="0.8"/><text x="150" y="263" font-family="'Montserrat',sans-serif" font-size="9" font-weight="300" letter-spacing="6" text-anchor="middle" fill="#4A5060">COLLECTION</text><line x1="212" y1="258" x2="264" y2="258" stroke="#4A5060" stroke-width="0.8"/></svg>
+      <span class="mpname">Monocromático — Prata</span>
+    </div>
+    <div class="mpanel mpn r d4">
+      <svg viewBox="0 0 300 270" style="width:min(210px,70%);height:auto;"><defs><linearGradient id="g4w" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#BEC4CC"/><stop offset="100%" stop-color="#8A90A0"/></linearGradient></defs><rect x="0" y="0" width="30" height="210" fill="url(#g4w)"/><polygon points="30,0 102,0 150,180 116,180" fill="url(#g4w)"/><polygon points="198,0 270,0 184,180 150,180" fill="rgba(255,255,255,0.25)"/><rect x="270" y="0" width="30" height="210" fill="rgba(255,255,255,0.25)"/><text x="150" y="242" font-family="'Montserrat',sans-serif" font-size="46" font-weight="300" letter-spacing="12" text-anchor="middle" fill="rgba(220,223,230,0.8)">MONDRI</text><line x1="36" y1="258" x2="88" y2="258" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/><text x="150" y="263" font-family="'Montserrat',sans-serif" font-size="9" font-weight="300" letter-spacing="6" text-anchor="middle" fill="rgba(255,255,255,0.35)">COLLECTION</text><line x1="212" y1="258" x2="264" y2="258" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/></svg>
+      <span class="mpname">Invertido — Fundo Navy</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="mq mqr"><div class="mqt"><span class="mqi">Sofisticação</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Exclusividade</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Modernidade</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Autoridade</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Internacional</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Sofisticação</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Exclusividade</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Modernidade</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Autoridade</span><span class="mqi" style="opacity:.3">·</span><span class="mqi">Internacional</span><span class="mqi" style="opacity:.3">·</span></div></div>
+
+<!-- DNA -->
+<section id="essence"><div class="wrap">
+  <div class="sl r">02 — DNA da Marca</div><h2 class="td r">A Origem<br>do Nome</h2>
+  <div class="egrid r">
+    <div class="ec"><div class="en">MON — Monique</div><div class="ew">Elegância</div><p class="ed">A sensibilidade criativa e o olhar estético de Monique, que define a curadoria e o caráter da marca.</p></div>
+    <div class="ec"><div class="en">DRI — Rodrigues</div><div class="ew">Ambição</div><p class="ed">A determinação e o pensamento estratégico de Rodrigues, transformando visão em estrutura de negócio global.</p></div>
+    <div class="ec"><div class="en">MONDRI — Fusão</div><div class="ew">Identidade</div><p class="ed">Uma marca construída a duas mãos — para elevar o padrão do consumo premium no Brasil e no mundo.</p></div>
+  </div>
+</div></section>
+
+<!-- PALETTE -->
+<section id="palette"><div class="wrap">
+  <div class="sl r" style="color:var(--stone);">03 — Paleta de Cores</div><h2 class="tl r">Sistema<br>Cromático</h2>
+  <div class="pgrid r">
+    <div class="sw"><div class="swc" style="background:#0B0B0B;"></div><div class="swi"><div class="swn">Preto Fosco</div><div class="swh">#0B0B0B</div><div class="swr">Fundo Principal</div></div></div>
+    <div class="sw"><div class="swc" style="background:linear-gradient(160deg,#1A1A1A,#131313);"></div><div class="swi"><div class="swn">Grafite</div><div class="swh">#131313</div><div class="swr">Seções Alt.</div></div></div>
+    <div class="sw"><div class="swc" style="background:linear-gradient(160deg,#DCDFE5,#9AA2AE);"></div><div class="swi"><div class="swn">Prata</div><div class="swh">#C4CAD2</div><div class="swr">Logo · Títulos</div></div></div>
+    <div class="sw"><div class="swc" style="background:linear-gradient(160deg,#264878,#172E52);"></div><div class="swi"><div class="swn">Navy Profundo</div><div class="swh">#1A3456</div><div class="swr">Acento · Logo</div></div></div>
+    <div class="sw"><div class="swc" style="background:#F3F1EC;"></div><div class="swi"><div class="swn">Ivory</div><div class="swh">#F3F1EC</div><div class="swr">Seções Claras</div></div></div>
+    <div class="sw" style="border-right:none;"><div class="swc" style="background:#FAFAF8;"></div><div class="swi"><div class="swn">Branco</div><div class="swh">#FAFAF8</div><div class="swr">Contraste</div></div></div>
+  </div>
+</div></section>
+
+<!-- TYPOGRAPHY -->
+<section id="typo"><div class="wrap">
+  <div class="sl r">04 — Tipografia</div><h2 class="td r">Sistema<br>Tipográfico</h2>
+  <div class="tgrid">
+    <div class="tp r d1">
+      <div class="tmeta">Montserrat — Display & Wordmark</div>
+      <div style="font-family:'Montserrat',sans-serif;font-weight:100;font-size:clamp(2rem,4vw,3.2rem);color:var(--shi);letter-spacing:.25em;line-height:1.1;">MONDRI<br><span style="font-weight:300;font-size:.55em;letter-spacing:.15em;color:var(--slo);">COLLECTION</span></div>
+      <div class="tsep"></div>
+      <div style="display:flex;flex-direction:column;gap:.45rem;">
+        <span style="font-family:'Montserrat';font-weight:100;font-size:.82rem;letter-spacing:.2em;color:var(--slo);">Thin 100 — Identidade</span>
+        <span style="font-family:'Montserrat';font-weight:300;font-size:.82rem;letter-spacing:.15em;color:var(--silver);">Light 300 — Títulos</span>
+        <span style="font-family:'Montserrat';font-weight:400;font-size:.82rem;letter-spacing:.1em;color:var(--shi);">Regular 400 — Corpo</span>
+        <span style="font-family:'Montserrat';font-weight:600;font-size:.82rem;letter-spacing:.08em;color:var(--shi);">SemiBold 600 — Destaque</span>
+      </div>
+      <div class="tsep"></div><p class="tuse">Wordmark, navegação, etiquetas, UI, redes sociais.</p>
+    </div>
+    <div class="tp r d2">
+      <div class="tmeta">Cormorant Garamond — Editorial</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;font-style:italic;color:var(--silver);line-height:1.15;">"Luxo<br>silencioso."</div>
+      <div class="tsep"></div>
+      <div style="display:flex;flex-direction:column;gap:.45rem;">
+        <span style="font-family:'Cormorant Garamond';font-weight:300;font-size:.88rem;color:var(--slo);">Light 300 — Citações</span>
+        <span style="font-family:'Cormorant Garamond';font-weight:300;font-style:italic;font-size:.88rem;color:var(--silver);">Light Italic — Frases da Marca</span>
+        <span style="font-family:'Cormorant Garamond';font-weight:400;font-size:.88rem;color:var(--shi);">Regular 400 — Subtítulos</span>
+        <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:.88rem;color:var(--shi);">SemiBold 600 — Chamadas</span>
+      </div>
+      <div class="tsep"></div><p class="tuse">Títulos editoriais, frases de campanha, lookbooks e apresentações.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ══════════════════════════════════════════════════
+     INSTAGRAM — SEÇÃO EXPANDIDA
+══════════════════════════════════════════════════ -->
+<section id="instagram"><div class="wrap">
+  <div class="sl r">05 — Identidade Digital</div>
+  <h2 class="td r">MONDRI<br>no Instagram</h2>
+
+  <div class="ig-layout">
+
+    <!-- ── PHONE MOCKUP ── -->
+    <div class="r" style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+      <div class="ig-phone">
+        <!-- status -->
+        <div class="ig-notch">
+          <span style="font-size:5px;color:rgba(196,202,210,.3);">9:41</span>
+          <div style="display:flex;gap:3px;align-items:center;">
+            <div style="width:12px;height:5px;border:1px solid rgba(196,202,210,.25);border-radius:1px;position:relative;"><div style="position:absolute;left:1px;top:1px;right:3px;bottom:1px;background:rgba(196,202,210,.25);"></div></div>
+          </div>
+        </div>
+        <!-- IG header row -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px 4px;">
+          <span style="font-size:8.5px;font-weight:600;color:#E8E5E0;letter-spacing:.02em;">mondricollection</span>
+          <div style="display:flex;gap:10px;"><span style="font-size:9px;color:#8A8880;">+</span><span style="font-size:9px;color:#8A8880;">≡</span></div>
+        </div>
+        <!-- profile -->
+        <div class="ig-prof">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="ig-av">
+              <svg viewBox="0 0 300 210" style="width:24px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#C4CAD2"/><polygon points="30,0 102,0 150,180 116,180" fill="#C4CAD2"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></svg>
+            </div>
+            <div class="ig-stats">
+              <div><div class="ig-stn">1,2K</div><div class="ig-stl">posts</div></div>
+              <div><div class="ig-stn">14,8K</div><div class="ig-stl">seguidores</div></div>
+              <div><div class="ig-stn">312</div><div class="ig-stl">seguindo</div></div>
+            </div>
+          </div>
+          <div class="ig-bio" style="margin-top:7px;font-weight:600;color:#C4CAD2;font-size:7px;">MONDRI COLLECTION</div>
+          <div class="ig-bio">Selected Lifestyle · Premium Imports 🌐</div>
+          <div class="ig-bio">Produtos curados para quem exige o melhor.</div>
+          <div class="ig-bio" style="color:var(--nhi);">mondri.com.br</div>
+        </div>
+        <div class="ig-btn"><span style="font-size:6px;color:#BEC4CC;font-weight:500;letter-spacing:.05em;">Seguir</span></div>
+        <!-- Highlights -->
+        <div class="ig-stories-row">
+          <div class="ig-sc"><div class="ig-sr active"><div class="ig-sinner"><svg viewBox="0 0 300 210" style="width:18px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#C4CAD2"/><polygon points="30,0 102,0 150,180 116,180" fill="#C4CAD2"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></svg></div></div><span class="ig-sl">drops</span></div>
+          <div class="ig-sc"><div class="ig-sr active"><div class="ig-sinner" style="background:#0E1520;"><div style="font-size:8px;color:rgba(196,202,210,.5);font-family:'Cormorant Garamond';font-style:italic;">lk</div></div></div><span class="ig-sl">lookbook</span></div>
+          <div class="ig-sc"><div class="ig-sr idle"><div class="ig-sinner"><div style="width:10px;height:10px;border:1px solid rgba(196,202,210,.15);border-radius:50%;"></div></div></div><span class="ig-sl">colabs</span></div>
+          <div class="ig-sc"><div class="ig-sr idle"><div class="ig-sinner"><div style="width:8px;height:8px;background:rgba(38,72,120,.4);"></div></div></div><span class="ig-sl">guias</span></div>
+          <div class="ig-sc"><div class="ig-sr idle"><div class="ig-sinner"></div></div><span class="ig-sl">sobre</span></div>
+        </div>
+        <!-- 9-post grid -->
+        <div class="ig-g9">
+          <!-- Row 1 -->
+          <div class="ig-cell" style="background:#0B0B0B;"><svg viewBox="0 0 300 210" style="width:36px;height:auto;opacity:.85;"><rect x="0" y="0" width="30" height="210" fill="#DCDFE5"/><polygon points="30,0 102,0 150,180 116,180" fill="#DCDFE5"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></svg></div>
+          <div class="ig-cell" style="background:#0F0F0F;"><div style="text-align:center;"><div style="font-family:'Montserrat';font-size:7px;font-weight:100;letter-spacing:.3em;color:rgba(220,223,229,.7);line-height:1.8;">NEW<br>DROP</div><div style="width:14px;height:.5px;background:rgba(38,72,120,.7);margin:3px auto;"></div><div style="font-size:4px;letter-spacing:.2em;color:#264878;">MC — 001</div></div></div>
+          <div class="ig-cell" style="background:#0D0D14;"><div style="font-family:'Cormorant Garamond';font-size:7.5px;font-style:italic;color:rgba(196,202,210,.4);text-align:center;padding:6px;line-height:1.6;">"Selected<br>for<br>the few"</div></div>
+          <!-- Row 2 -->
+          <div class="ig-cell" style="background:#F3F1EC;"><div style="text-align:center;"><svg viewBox="0 0 300 210" style="width:34px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#1A1A1A"/><polygon points="30,0 102,0 150,180 116,180" fill="#1A1A1A"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/></svg><div style="font-family:'Montserrat';font-size:4px;letter-spacing:.2em;color:#8A8880;margin-top:3px;">COLLECTION</div></div></div>
+          <div class="ig-cell" style="background:#0B0B0B;"><div style="font-family:'Montserrat';font-size:5px;font-weight:100;letter-spacing:.3em;color:rgba(196,202,210,.45);text-align:center;line-height:2.3;">SELECTED<br>LIFESTYLE<br>·<br>PREMIUM</div></div>
+          <div class="ig-cell" style="background:#0E0E18;"><div style="width:24px;height:24px;border:1px solid rgba(38,72,120,.4);display:flex;align-items:center;justify-content:center;"><div style="width:10px;height:10px;background:rgba(38,72,120,.3);"></div></div></div>
+          <!-- Row 3 -->
+          <div class="ig-cell" style="background:#131318;"><svg viewBox="0 0 300 210" style="width:36px;height:auto;opacity:.4;"><rect x="0" y="0" width="30" height="210" fill="#DCDFE5"/><polygon points="30,0 102,0 150,180 116,180" fill="#DCDFE5"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></svg></div>
+          <div class="ig-cell" style="background:#F3F1EC;"><div style="font-family:'Cormorant Garamond';font-size:7px;font-style:italic;color:#8A8880;text-align:center;line-height:1.7;padding:6px;">"Luxo<br>silencioso"</div></div>
+          <div class="ig-cell" style="background:#0A0A0A;"><div style="font-size:4px;font-weight:300;letter-spacing:.25em;color:rgba(110,116,126,.5);text-align:center;line-height:2.3;">MONDRI<br>COLLECTION<br>© 2024</div></div>
+        </div>
+      </div>
+      <span style="font-size:.47rem;letter-spacing:.2em;color:var(--slo);text-transform:uppercase;">@mondricollection</span>
+    </div>
+
+    <!-- ── POSTS + STORIES (right col) ── -->
+    <div style="display:flex;flex-direction:column;gap:1.5rem;">
+
+      <div class="sl" style="margin-bottom:.2rem;">Modelos de Post — Feed</div>
+
+      <!-- 4 post templates -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+
+        <!-- Post A: Identidade -->
+        <div class="pcrd r d1" style="background:#0B0B0B;border:1px solid var(--rd);">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 60%,rgba(26,52,86,.18),transparent);"></div>
+          <div style="position:relative;text-align:center;padding:1.8rem;display:flex;flex-direction:column;align-items:center;gap:1.2rem;width:100%;">
+            <div style="font-size:.38rem;letter-spacing:.5em;color:var(--nhi);text-transform:uppercase;font-weight:400;">MONDRI COLLECTION</div>
+            <svg viewBox="0 0 300 270" style="width:70px;height:auto;"><defs><linearGradient id="pas" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#DCDFE5"/><stop offset="55%" stop-color="#9AA2AE"/><stop offset="100%" stop-color="#C4CAD2"/></linearGradient><linearGradient id="pan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#264878"/><stop offset="100%" stop-color="#172E52"/></linearGradient><linearGradient id="pat" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#D8DDE4"/><stop offset="50%" stop-color="#B8BEC8"/><stop offset="100%" stop-color="#7A8290"/></linearGradient></defs><rect x="0" y="0" width="30" height="210" fill="url(#pas)"/><polygon points="30,0 102,0 150,180 116,180" fill="url(#pas)"/><polygon points="198,0 270,0 184,180 150,180" fill="url(#pan)"/><rect x="270" y="0" width="30" height="210" fill="url(#pan)"/><text x="150" y="242" font-family="'Montserrat',sans-serif" font-size="46" font-weight="300" letter-spacing="12" text-anchor="middle" fill="url(#pat)">MONDRI</text><line x1="36" y1="258" x2="88" y2="258" stroke="#3A5C88" stroke-width="0.8"/><text x="150" y="263" font-family="'Montserrat',sans-serif" font-size="9" font-weight="300" letter-spacing="6" text-anchor="middle" fill="#5A6880">COLLECTION</text><line x1="212" y1="258" x2="264" y2="258" stroke="#3A5C88" stroke-width="0.8"/></svg>
+            <div style="font-size:.36rem;letter-spacing:.4em;color:var(--slo);">PREMIUM GLOBAL STORE</div>
+          </div>
+          <div class="pcrd-lbl" style="background:rgba(11,11,11,.85);color:var(--slo);">Post — Identidade</div>
+        </div>
+
+        <!-- Post B: Drop -->
+        <div class="pcrd r d2" style="background:#0C0C0C;border:1px solid var(--rd);">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(38,72,120,.6),transparent);"></div>
+          <div style="text-align:center;padding:1.8rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;width:100%;">
+            <div style="font-size:.38rem;letter-spacing:.4em;color:var(--slo);">NOVA CHEGADA</div>
+            <div>
+              <div style="font-family:'Montserrat';font-size:clamp(.9rem,3vw,1.4rem);font-weight:100;letter-spacing:.5em;color:var(--shi);line-height:1.2;">COLEÇÃO<br>2024</div>
+              <div style="width:20px;height:.5px;background:var(--nhi);margin:.8rem auto;"></div>
+              <div style="font-size:.36rem;letter-spacing:.35em;color:var(--slo);">DISPONÍVEL AGORA</div>
+            </div>
+            <div style="border:1px solid rgba(38,72,120,.4);padding:.5rem 1.2rem;"><span style="font-size:.4rem;letter-spacing:.3em;color:var(--nhi);">VER COLEÇÃO →</span></div>
+          </div>
+          <div class="pcrd-lbl" style="background:rgba(12,12,12,.85);color:var(--slo);">Post — Drop</div>
+        </div>
+
+        <!-- Post C: Editorial Quote -->
+        <div class="pcrd r d3" style="background:#F3F1EC;">
+          <div style="text-align:center;padding:1.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;height:100%;width:100%;">
+            <div style="width:16px;height:.5px;background:#1A3456;"></div>
+            <div style="font-family:'Cormorant Garamond';font-size:clamp(.9rem,2.5vw,1.2rem);font-weight:300;font-style:italic;color:#1A1A1A;line-height:1.65;">"Não compramos<br>produtos.<br>Compramos<br>pertencimento."</div>
+            <div style="width:16px;height:.5px;background:#1A3456;"></div>
+            <div style="font-family:'Montserrat';font-size:.37rem;letter-spacing:.4em;color:var(--stone);">MONDRI COLLECTION</div>
+          </div>
+          <div class="pcrd-lbl" style="background:rgba(243,241,236,.9);color:var(--stone);">Post — Citação</div>
+        </div>
+
+        <!-- Post D: Product -->
+        <div class="pcrd r d4" style="background:#0F0F0F;border:1px solid var(--rd);">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;">
+            <div style="flex:1.2;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--rd);padding:1rem;">
+              <svg viewBox="0 0 240 260" style="width:80px;height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));"><defs><linearGradient id="pds" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#1A1A1A"/><stop offset="100%" stop-color="#0D0D0D"/></linearGradient></defs><path d="M68,48 Q92,64 120,66 Q148,64 172,48 L210,96 L182,108 L182,248 L58,248 L58,108 L30,96 Z" fill="url(#pds)" stroke="#2A2A2A" stroke-width="1.2"/><path d="M68,48 L30,96 L58,108 L58,130 L44,122 L30,96Z" fill="#0A0A0A"/><path d="M172,48 L210,96 L182,108 L182,130 L196,122 L210,96Z" fill="#0A0A0A"/><g transform="translate(84,118) scale(0.135)"><rect x="0" y="0" width="30" height="210" fill="#DCDFE5"/><polygon points="30,0 102,0 150,180 116,180" fill="#DCDFE5"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></g><text x="120" y="155" font-family="'Montserrat',sans-serif" font-size="6" font-weight="300" letter-spacing="2.5" text-anchor="middle" fill="rgba(196,202,210,.35)">MONDRI</text></svg>
+            </div>
+            <div style="padding:.7rem 1rem;display:flex;flex-direction:column;gap:.2rem;">
+              <div style="font-size:.38rem;letter-spacing:.18em;color:var(--slo);font-weight:300;">MONDRI COLLECTION</div>
+              <div style="font-family:'Cormorant Garamond';font-size:.9rem;font-weight:300;color:var(--shi);">Classic Tee — Preto</div>
+              <div style="font-size:.36rem;letter-spacing:.15em;color:var(--nhi);">DISPONÍVEL · mondri.com.br</div>
+            </div>
+          </div>
+          <div class="pcrd-lbl" style="background:rgba(15,15,15,.9);color:var(--slo);">Post — Produto</div>
+        </div>
+      </div>
+
+      <!-- Stories strip -->
+      <div class="sl" style="margin-top:.5rem;margin-bottom:.2rem;">Stories & Reels</div>
+      <div class="stories-strip">
+        <!-- Story 1: Brand -->
+        <div class="story-frame r d1" style="background:#0B0B0B;border:1px solid var(--rd);">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 25%,rgba(26,52,86,.15),transparent 55%);"></div>
+          <!-- top bar -->
+          <div style="position:absolute;top:8px;left:8px;right:8px;display:flex;gap:2px;">
+            <div style="flex:1;height:2px;background:var(--silver);border-radius:1px;opacity:.9;"></div>
+            <div style="flex:1;height:2px;background:rgba(196,202,210,.25);border-radius:1px;"></div>
+            <div style="flex:1;height:2px;background:rgba(196,202,210,.25);border-radius:1px;"></div>
+          </div>
+          <div style="position:absolute;top:16px;left:10px;display:flex;align-items:center;gap:5px;">
+            <div style="width:16px;height:16px;border-radius:50%;border:1px solid var(--nhi);display:flex;align-items:center;justify-content:center;background:#111;"><svg viewBox="0 0 300 210" style="width:9px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#C4CAD2"/><polygon points="30,0 102,0 150,180 116,180" fill="#C4CAD2"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></svg></div>
+            <span style="font-size:5px;color:#E8E5E0;font-weight:500;">mondricollection</span>
+          </div>
+          <div style="position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1.5rem;">
+            <div style="font-size:.38rem;letter-spacing:.45em;color:var(--slo);text-transform:uppercase;">Nova Chegada</div>
+            <svg viewBox="0 0 300 270" style="width:80px;height:auto;"><defs><linearGradient id="st1s" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#DCDFE5"/><stop offset="55%" stop-color="#9AA2AE"/><stop offset="100%" stop-color="#C4CAD2"/></linearGradient><linearGradient id="st1n" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#264878"/><stop offset="100%" stop-color="#172E52"/></linearGradient><linearGradient id="st1t" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#D8DDE4"/><stop offset="50%" stop-color="#B8BEC8"/><stop offset="100%" stop-color="#7A8290"/></linearGradient></defs><rect x="0" y="0" width="30" height="210" fill="url(#st1s)"/><polygon points="30,0 102,0 150,180 116,180" fill="url(#st1s)"/><polygon points="198,0 270,0 184,180 150,180" fill="url(#st1n)"/><rect x="270" y="0" width="30" height="210" fill="url(#st1n)"/><text x="150" y="242" font-family="'Montserrat',sans-serif" font-size="46" font-weight="300" letter-spacing="12" text-anchor="middle" fill="url(#st1t)">MONDRI</text><line x1="36" y1="258" x2="88" y2="258" stroke="#3A5C88" stroke-width="0.8"/><text x="150" y="263" font-family="'Montserrat',sans-serif" font-size="9" font-weight="300" letter-spacing="6" text-anchor="middle" fill="#5A6880">COLLECTION</text><line x1="212" y1="258" x2="264" y2="258" stroke="#3A5C88" stroke-width="0.8"/></svg>
+            <div style="font-family:'Cormorant Garamond';font-size:.85rem;font-weight:300;font-style:italic;color:var(--silver);line-height:1.4;">Toque para<br>descobrir</div>
+          </div>
+          <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div style="width:16px;height:.5px;background:var(--slo);"></div>
+            <span style="font-size:.33rem;letter-spacing:.4em;color:var(--slo);text-transform:uppercase;">Swipe Up</span>
+          </div>
+        </div>
+
+        <!-- Story 2: Light editorial -->
+        <div class="story-frame r d2" style="background:#F3F1EC;">
+          <div style="position:absolute;top:8px;left:8px;right:8px;display:flex;gap:2px;">
+            <div style="flex:1;height:2px;background:#1A1A1A;border-radius:1px;opacity:.8;"></div>
+            <div style="flex:1;height:2px;background:rgba(26,26,26,.2);border-radius:1px;"></div>
+            <div style="flex:1;height:2px;background:rgba(26,26,26,.2);border-radius:1px;"></div>
+          </div>
+          <div style="position:absolute;top:16px;left:10px;display:flex;align-items:center;gap:5px;">
+            <div style="width:16px;height:16px;border-radius:50%;border:1px solid #1A3456;display:flex;align-items:center;justify-content:center;background:#F3F1EC;"><svg viewBox="0 0 300 210" style="width:9px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#1A1A1A"/><polygon points="30,0 102,0 150,180 116,180" fill="#1A1A1A"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/></svg></div>
+            <span style="font-size:5px;color:#1A1A1A;font-weight:500;">mondricollection</span>
+          </div>
+          <div style="text-align:center;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;width:100%;padding-top:2.5rem;padding-bottom:2rem;">
+            <div style="font-family:'Montserrat';font-size:.4rem;font-weight:300;letter-spacing:.55em;color:#8A8880;">MONDRI COLLECTION</div>
+            <div>
+              <div style="font-family:'Cormorant Garamond';font-size:1.3rem;font-weight:300;color:#1A1A1A;line-height:1.25;">Estilo<br>Premium</div>
+              <div style="width:20px;height:.5px;background:#1A3456;margin:.7rem auto;"></div>
+              <div style="font-size:.38rem;letter-spacing:.3em;color:var(--navy);text-transform:uppercase;">Coleção 2024</div>
+            </div>
+            <div style="width:100%;padding:.6rem;border:1px solid rgba(26,52,86,.2);text-align:center;"><span style="font-size:.4rem;letter-spacing:.28em;color:var(--navy);">VER COLEÇÃO →</span></div>
+          </div>
+        </div>
+
+        <!-- Story 3: Countdown -->
+        <div class="story-frame r d3" style="background:#0C0C0C;border:1px solid var(--rd);">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(26,52,86,.12));"></div>
+          <div style="position:absolute;top:8px;left:8px;right:8px;display:flex;gap:2px;">
+            <div style="flex:1;height:2px;background:rgba(196,202,210,.3);border-radius:1px;"></div>
+            <div style="flex:1;height:2px;background:var(--silver);border-radius:1px;opacity:.9;"></div>
+            <div style="flex:1;height:2px;background:rgba(196,202,210,.3);border-radius:1px;"></div>
+          </div>
+          <div style="position:absolute;top:16px;left:10px;display:flex;align-items:center;gap:5px;">
+            <div style="width:16px;height:16px;border-radius:50%;border:1px solid var(--nhi);display:flex;align-items:center;justify-content:center;background:#111;"><svg viewBox="0 0 300 210" style="width:9px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#C4CAD2"/><polygon points="30,0 102,0 150,180 116,180" fill="#C4CAD2"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></svg></div>
+            <span style="font-size:5px;color:#E8E5E0;font-weight:500;">mondricollection</span>
+          </div>
+          <div style="position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1.5rem;">
+            <div style="font-size:.38rem;letter-spacing:.4em;color:var(--slo);text-transform:uppercase;margin-top:.8rem;">Em breve</div>
+            <div style="display:flex;gap:.5rem;">
+              <div style="background:var(--layer);border:1px solid var(--rd);padding:.4rem .6rem;text-align:center;"><div style="font-family:'Montserrat';font-size:.9rem;font-weight:100;color:var(--shi);">48</div><div style="font-size:.3rem;letter-spacing:.15em;color:var(--slo);">HRS</div></div>
+              <div style="background:var(--layer);border:1px solid var(--rd);padding:.4rem .6rem;text-align:center;"><div style="font-family:'Montserrat';font-size:.9rem;font-weight:100;color:var(--shi);">22</div><div style="font-size:.3rem;letter-spacing:.15em;color:var(--slo);">MIN</div></div>
+              <div style="background:var(--layer);border:1px solid var(--rd);padding:.4rem .6rem;text-align:center;"><div style="font-family:'Montserrat';font-size:.9rem;font-weight:100;color:var(--shi);">09</div><div style="font-size:.3rem;letter-spacing:.15em;color:var(--slo);">SEG</div></div>
+            </div>
+            <div style="font-family:'Cormorant Garamond';font-size:.85rem;font-style:italic;color:var(--silver);line-height:1.4;">Próximo Drop<br>Exclusivo</div>
+            <div style="font-size:.35rem;letter-spacing:.35em;color:var(--nhi);">ATIVE O LEMBRETE ↑</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlights covers -->
+      <div class="sl" style="margin-top:.5rem;margin-bottom:.2rem;">Capas de Destaque (Highlights)</div>
+      <div class="hl-row r">
+        <div class="hlc"><div class="hlr" style="background:linear-gradient(135deg,#1A3456,#264878);"><div class="hlinner" style="background:#0B0B0B;"><svg viewBox="0 0 300 210" style="width:28px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#DCDFE5"/><polygon points="30,0 102,0 150,180 116,180" fill="#DCDFE5"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></svg></div></div><span class="hln">Drops</span></div>
+        <div class="hlc"><div class="hlr" style="background:linear-gradient(135deg,#1A3456,#264878);"><div class="hlinner" style="background:#0B0B0B;"><div style="font-family:'Cormorant Garamond';font-size:14px;font-style:italic;color:rgba(196,202,210,.6);">lk</div></div></div><span class="hln">Lookbook</span></div>
+        <div class="hlc"><div class="hlr" style="background:linear-gradient(135deg,#1A3456,#264878);"><div class="hlinner" style="background:#F3F1EC;"><svg viewBox="0 0 300 210" style="width:28px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#1A1A1A"/><polygon points="30,0 102,0 150,180 116,180" fill="#1A1A1A"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/></svg></div></div><span class="hln">Coleção</span></div>
+        <div class="hlc"><div class="hlr" style="background:linear-gradient(135deg,#1A3456,#264878);"><div class="hlinner" style="background:#0B0B0B;"><div style="font-size:9px;color:rgba(196,202,210,.45);letter-spacing:.1em;">colabs</div></div></div><span class="hln">Colabs</span></div>
+        <div class="hlc"><div class="hlr" style="background:linear-gradient(135deg,rgba(26,52,86,.4),rgba(196,202,210,.1));border:1px solid var(--rd);"><div class="hlinner" style="background:transparent;"><div style="font-size:9px;color:rgba(196,202,210,.25);">+</div></div></div><span class="hln">Sobre</span></div>
+      </div>
+
+      <!-- Bio + caption guide -->
+      <div class="caption-box r">
+        <div class="sl" style="margin-bottom:1rem;">Bio & Legenda Padrão</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+          <div>
+            <div style="font-size:.52rem;font-weight:500;color:var(--shi);margin-bottom:.6rem;letter-spacing:.05em;">Bio Oficial</div>
+            <div style="font-size:.65rem;font-weight:300;color:var(--slo);line-height:1.9;border-left:2px solid var(--navy);padding-left:.8rem;">MONDRI COLLECTION<br>Selected Lifestyle · Premium Imports 🌐<br>Produtos curados para quem exige o melhor.<br><span style="color:var(--nhi);">mondri.com.br</span></div>
+          </div>
+          <div>
+            <div style="font-size:.52rem;font-weight:500;color:var(--shi);margin-bottom:.6rem;letter-spacing:.05em;">Legenda Padrão</div>
+            <div style="font-size:.62rem;font-weight:300;color:var(--slo);line-height:1.9;border-left:2px solid var(--navy);padding-left:.8rem;">Nova chegada.<br>Curadoria MONDRI — selecionado para os que exigem o melhor.<br><br>#MondriCollection #PremiumStore<br>#SelectedLifestyle</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- end right col -->
+  </div><!-- end ig-layout -->
+</div></section>
+
+<!-- ══════════════════════════════════════════════════
+     VESTUÁRIO — SEÇÃO EXPANDIDA
+══════════════════════════════════════════════════ -->
+<section id="vestuario"><div class="wrap">
+  <div class="sl r" style="color:var(--stone);">06 — Vestuário & Produto</div>
+  <h2 class="tl r">A Marca<br>no Produto</h2>
+
+  <!-- 4 garments -->
+  <div class="shirt-row">
+
+    <!-- Camiseta Preta -->
+    <div class="scard r d1">
+      <svg viewBox="0 0 240 260" style="width:min(175px,80%);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.2));">
+        <defs><linearGradient id="v1b" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#1A1A1A"/><stop offset="100%" stop-color="#0D0D0D"/></linearGradient></defs>
+        <path d="M68,48 Q92,64 120,66 Q148,64 172,48 L210,96 L182,108 L182,248 L58,248 L58,108 L30,96 Z" fill="url(#v1b)" stroke="#252525" stroke-width="1"/>
+        <path d="M68,48 L30,96 L58,108 L58,132 L43,123 L30,96Z" fill="#0A0A0A"/>
+        <path d="M172,48 L210,96 L182,108 L182,132 L197,123 L210,96Z" fill="#0A0A0A"/>
+        <path d="M68,48 Q92,64 120,66 Q148,64 172,48 Q148,28 120,26 Q92,28 68,48Z" fill="#161616"/>
+        <g transform="translate(76,112) scale(0.132)"><rect x="0" y="0" width="30" height="210" fill="#DCDFE5"/><polygon points="30,0 102,0 150,180 116,180" fill="#DCDFE5"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></g>
+        <text x="94" y="154" font-family="'Montserrat',sans-serif" font-size="5.5" font-weight="300" letter-spacing="2" text-anchor="middle" fill="rgba(196,202,210,.3)">MONDRI</text>
+      </svg>
+      <div class="scard-lbl"><div class="scard-name">Classic Tee — Preto</div><div class="scard-sub">Logo prata+navy · chest esq.</div></div>
+    </div>
+
+    <!-- Camiseta Branca -->
+    <div class="scard r d2">
+      <svg viewBox="0 0 240 260" style="width:min(175px,80%);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.14));">
+        <defs><linearGradient id="v2w" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#F8F6F1"/><stop offset="100%" stop-color="#EAE8E2"/></linearGradient></defs>
+        <path d="M68,48 Q92,64 120,66 Q148,64 172,48 L210,96 L182,108 L182,248 L58,248 L58,108 L30,96 Z" fill="url(#v2w)" stroke="#D8D5CE" stroke-width="1"/>
+        <path d="M68,48 L30,96 L58,108 L58,132 L43,123 L30,96Z" fill="#DDD9D2"/>
+        <path d="M172,48 L210,96 L182,108 L182,132 L197,123 L210,96Z" fill="#DDD9D2"/>
+        <path d="M68,48 Q92,64 120,66 Q148,64 172,48 Q148,28 120,26 Q92,28 68,48Z" fill="#EDE9E2"/>
+        <g transform="translate(84,112) scale(0.19)"><rect x="0" y="0" width="30" height="210" fill="#1A1A1A"/><polygon points="30,0 102,0 150,180 116,180" fill="#1A1A1A"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/></g>
+        <text x="120" y="165" font-family="'Montserrat',sans-serif" font-size="5.5" font-weight="300" letter-spacing="2.5" text-anchor="middle" fill="rgba(26,26,26,.3)">MONDRI</text>
+      </svg>
+      <div class="scard-lbl"><div class="scard-name">Classic Tee — Ivory</div><div class="scard-sub">Logo dark+navy · centro</div></div>
+    </div>
+
+    <!-- Moletom Navy -->
+    <div class="scard r d3">
+      <svg viewBox="0 0 240 280" style="width:min(175px,80%);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.18));">
+        <defs><linearGradient id="v3h" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#1E3456"/><stop offset="100%" stop-color="#14233A"/></linearGradient></defs>
+        <path d="M68,68 L22,120 L55,132 L55,268 L185,268 L185,132 L218,120 L172,68 Q145,80 120,82 Q95,80 68,68Z" fill="url(#v3h)" stroke="#263E5E" stroke-width="1"/>
+        <path d="M68,68 L22,120 L55,132 L55,158 L38,146 L22,120Z" fill="#142234"/>
+        <path d="M172,68 L218,120 L185,132 L185,158 L202,146 L218,120Z" fill="#142234"/>
+        <path d="M68,68 Q95,80 120,82 Q145,80 172,68 Q166,38 154,28 Q140,20 120,20 Q100,20 86,28 Q74,38 68,68Z" fill="#1A2E4A" stroke="#263E5E" stroke-width="1"/>
+        <ellipse cx="120" cy="64" rx="22" ry="10" fill="#122030" opacity=".6"/>
+        <path d="M80,188 Q80,178 92,178 L148,178 Q160,178 160,188 L160,220 Q160,225 148,225 L92,225 Q80,225 80,220 Z" fill="rgba(14,30,52,.7)" stroke="#263E5E" stroke-width=".8"/>
+        <g transform="translate(84,120) scale(0.17)"><rect x="0" y="0" width="30" height="210" fill="#C4CAD2"/><polygon points="30,0 102,0 150,180 116,180" fill="#C4CAD2"/><polygon points="198,0 270,0 184,180 150,180" fill="rgba(255,255,255,.25)"/><rect x="270" y="0" width="30" height="210" fill="rgba(255,255,255,.25)"/></g>
+        <text x="120" y="170" font-family="'Montserrat',sans-serif" font-size="5.5" font-weight="300" letter-spacing="2" text-anchor="middle" fill="rgba(196,202,210,.25)">MONDRI</text>
+      </svg>
+      <div class="scard-lbl"><div class="scard-name">Premium Hoodie — Navy</div><div class="scard-sub">Logo prata · bordado relevo</div></div>
+    </div>
+
+    <!-- Casaco Preto -->
+    <div class="scard r d4">
+      <svg viewBox="0 0 240 280" style="width:min(175px,80%);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.2));">
+        <defs><linearGradient id="v4c" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#1A1A1A"/><stop offset="100%" stop-color="#0A0A0A"/></linearGradient></defs>
+        <!-- Coat/jacket shape - wider, longer -->
+        <path d="M60,55 Q88,70 120,72 Q152,70 180,55 L215,108 L185,120 L185,268 L55,268 L55,120 L25,108 Z" fill="url(#v4c)" stroke="#2A2A2A" stroke-width="1"/>
+        <path d="M60,55 L25,108 L55,120 L55,148 L36,136 L25,108Z" fill="#0A0A0A"/>
+        <path d="M180,55 L215,108 L185,120 L185,148 L204,136 L215,108Z" fill="#0A0A0A"/>
+        <!-- Lapels -->
+        <path d="M60,55 Q88,70 120,72 L118,140 L100,160 L80,140 L60,105 L60,55Z" fill="#0E0E0E" stroke="#2A2A2A" stroke-width=".8"/>
+        <path d="M180,55 Q152,70 120,72 L122,140 L140,160 L160,140 L180,105 L180,55Z" fill="#0E0E0E" stroke="#2A2A2A" stroke-width=".8"/>
+        <!-- Collar -->
+        <path d="M60,55 Q88,70 120,72 Q152,70 180,55 Q160,32 120,30 Q80,32 60,55Z" fill="#161616" stroke="#2A2A2A" stroke-width=".8"/>
+        <!-- Buttons -->
+        <circle cx="120" cy="155" r="3" fill="#0A0A0A" stroke="#333" stroke-width="1"/>
+        <circle cx="120" cy="175" r="3" fill="#0A0A0A" stroke="#333" stroke-width="1"/>
+        <circle cx="120" cy="195" r="3" fill="#0A0A0A" stroke="#333" stroke-width="1"/>
+        <!-- Small logo on chest left -->
+        <g transform="translate(68,112) scale(0.09)"><rect x="0" y="0" width="30" height="210" fill="#DCDFE5"/><polygon points="30,0 102,0 150,180 116,180" fill="#DCDFE5"/><polygon points="198,0 270,0 184,180 150,180" fill="#264878"/><rect x="270" y="0" width="30" height="210" fill="#264878"/></g>
+      </svg>
+      <div class="scard-lbl"><div class="scard-name">Premium Casaco — Preto</div><div class="scard-sub">Monograma prata · lapela</div></div>
+    </div>
+  </div>
+
+  <!-- Detail: Back print + Placement guide -->
+  <div class="detail-row">
+
+    <!-- Back print -->
+    <div class="dcard r d1">
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
+        <div style="font-size:.48rem;letter-spacing:.3em;color:var(--stone);text-transform:uppercase;margin-bottom:1rem;align-self:flex-start;">Vista Costas — Back Print</div>
+        <svg viewBox="0 0 240 260" style="width:min(160px,60%);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.14));">
+          <defs><linearGradient id="bk1" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#1A1A1A"/><stop offset="100%" stop-color="#0D0D0D"/></linearGradient></defs>
+          <path d="M68,48 Q92,64 120,66 Q148,64 172,48 L210,96 L182,108 L182,248 L58,248 L58,108 L30,96 Z" fill="url(#bk1)" stroke="#252525" stroke-width="1"/>
+          <path d="M68,48 L30,96 L58,108 L58,132 L43,123 L30,96Z" fill="#0A0A0A"/>
+          <path d="M172,48 L210,96 L182,108 L182,132 L197,123 L210,96Z" fill="#0A0A0A"/>
+          <!-- Large M back monogram -->
+          <g transform="translate(77,85) scale(0.29)"><rect x="0" y="0" width="30" height="210" fill="rgba(196,202,210,.12)"/><polygon points="30,0 102,0 150,180 116,180" fill="rgba(196,202,210,.12)"/><polygon points="198,0 270,0 184,180 150,180" fill="rgba(38,72,120,.2)"/><rect x="270" y="0" width="30" height="210" fill="rgba(38,72,120,.2)"/></g>
+          <text x="120" y="215" font-family="'Montserrat',sans-serif" font-size="7" font-weight="100" letter-spacing="4" text-anchor="middle" fill="rgba(196,202,210,.15)">MONDRI COLLECTION</text>
+          <!-- Measurement arrow horizontal -->
+          <line x1="82" y1="224" x2="158" y2="224" stroke="rgba(196,202,210,.2)" stroke-width=".8"/>
+          <text x="120" y="233" font-family="'Montserrat',sans-serif" font-size="5" text-anchor="middle" fill="rgba(196,202,210,.25)">25 cm</text>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:1.2rem;align-self:flex-start;">
+          <div style="display:flex;align-items:center;gap:.7rem;"><div style="width:6px;height:6px;border-radius:50%;background:var(--navy);flex-shrink:0;"></div><span style="font-size:.6rem;font-weight:300;color:var(--stone);">Monograma M centralizado — 25 cm</span></div>
+          <div style="display:flex;align-items:center;gap:.7rem;"><div style="width:6px;height:6px;border-radius:50%;background:var(--stone);flex-shrink:0;"></div><span style="font-size:.6rem;font-weight:300;color:var(--stone);">Wordmark inferior — Montserrat Light</span></div>
+          <div style="display:flex;align-items:center;gap:.7rem;"><div style="width:6px;height:6px;border-radius:50%;background:var(--stone);flex-shrink:0;"></div><span style="font-size:.6rem;font-weight:300;color:var(--stone);">Tinta fosca premium — alta durabilidade</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placement guide -->
+    <div class="dcard r d2" style="flex-direction:column;gap:1.5rem;align-items:flex-start;">
+      <div style="font-size:.48rem;letter-spacing:.3em;color:var(--stone);text-transform:uppercase;">Posicionamentos Oficiais</div>
+      <div class="plc">
+        <div class="plc-row">
+          <div class="plc-icon"><svg viewBox="0 0 300 210" style="width:22px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#1A1A1A"/><polygon points="30,0 102,0 150,180 116,180" fill="#1A1A1A"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/></svg></div>
+          <div><div class="plc-name">Chest Esquerdo</div><div class="plc-desc">Monograma M — 8 × 6 cm<br>Posição premium padrão em todas as peças</div></div>
+        </div>
+        <div class="plc-row">
+          <div class="plc-icon"><div style="font-family:'Montserrat';font-size:5px;font-weight:100;letter-spacing:.12em;color:#1A1A1A;text-align:center;line-height:1.6;">MONDRI<br>COLLECTION</div></div>
+          <div><div class="plc-name">Centro do Peito</div><div class="plc-desc">Wordmark horizontal — 18 cm<br>Drops exclusivos e peças statement</div></div>
+        </div>
+        <div class="plc-row">
+          <div class="plc-icon"><div style="font-family:'Montserrat';font-size:5px;font-weight:100;letter-spacing:.15em;color:#1A1A1A;writing-mode:vertical-rl;transform:rotate(180deg);">MONDRI</div></div>
+          <div><div class="plc-name">Manga Esquerda</div><div class="plc-desc">MONDRI vertical — 10 cm<br>Detalhe secundário discreto e elegante</div></div>
+        </div>
+        <div class="plc-row" style="border-bottom:none;">
+          <div class="plc-icon"><svg viewBox="0 0 300 210" style="width:22px;height:auto;opacity:.2;"><rect x="0" y="0" width="30" height="210" fill="#1A1A1A"/><polygon points="30,0 102,0 150,180 116,180" fill="#1A1A1A"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/></svg></div>
+          <div><div class="plc-name">Costas — Grande</div><div class="plc-desc">M centralizado — 25 cm<br>Edições limitadas · drops especiais</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Labels + Care -->
+  <div class="label-strip">
+
+    <!-- Hang Tag -->
+    <div class="label-card r d1">
+      <div style="width:72px;height:118px;background:#FAFAF8;border:1px solid #D8D5CE;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;position:relative;box-shadow:2px 3px 14px rgba(0,0,0,.1);">
+        <div style="position:absolute;top:9px;width:8px;height:8px;border-radius:50%;border:1.5px solid #C0BDB6;"></div>
+        <svg viewBox="0 0 300 210" style="width:34px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#1E1E1E"/><polygon points="30,0 102,0 150,180 116,180" fill="#1E1E1E"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/></svg>
+        <div style="font-family:'Montserrat';font-size:5px;font-weight:600;letter-spacing:.15em;color:#1A1A1A;">MONDRI</div>
+        <div style="width:20px;height:.5px;background:#1A3456;"></div>
+        <div style="font-family:'Montserrat';font-size:3.5px;font-weight:300;letter-spacing:.2em;color:#8A8880;">COLLECTION</div>
+        <div style="font-family:'Montserrat';font-size:3px;color:#A8A8A8;margin-top:3px;letter-spacing:.1em;">MC — 001</div>
+      </div>
+      <span class="label-card-name">Hang Tag</span>
+    </div>
+
+    <!-- Inner Label -->
+    <div class="label-card r d2">
+      <div style="width:90px;height:50px;background:#F5F3EE;border:1px solid #D8D5CE;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;box-shadow:1px 2px 8px rgba(0,0,0,.08);">
+        <svg viewBox="0 0 300 210" style="width:22px;height:auto;"><rect x="0" y="0" width="30" height="210" fill="#1A1A1A"/><polygon points="30,0 102,0 150,180 116,180" fill="#1A1A1A"/><polygon points="198,0 270,0 184,180 150,180" fill="#1A3456"/><rect x="270" y="0" width="30" height="210" fill="#1A3456"/></svg>
+        <div style="display:flex;flex-direction:column;gap:1px;">
+          <div style="font-family:'Montserrat';font-size:5px;font-weight:500;letter-spacing:.12em;color:#1A1A1A;">MONDRI</div>
+          <div style="font-family:'Montserrat';font-size:3px;letter-spacing:.18em;color:#6A6860;">COLLECTION</div>
+          <div style="font-family:'Montserrat';font-size:3px;letter-spacing:.08em;color:#A8A8A8;margin-top:2px;">Made with care</div>
+        </div>
+      </div>
+      <span class="label-card-name">Etiqueta Interna</span>
+    </div>
+
+    <!-- Size label -->
+    <div class="label-card r d3">
+      <div style="width:56px;height:36px;background:#1A1A1A;border:1px solid #2A2A2A;display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;">
+          <div style="font-family:'Montserrat';font-size:11px;font-weight:100;letter-spacing:.1em;color:#C4CAD2;">M</div>
+          <div style="width:20px;height:.5px;background:#264878;margin:1px auto;"></div>
+          <div style="font-size:3.5px;letter-spacing:.2em;color:#6E747E;">MONDRI</div>
+        </div>
+      </div>
+      <span class="label-card-name">Etiqueta de Tamanho</span>
+    </div>
+
+    <!-- Care label -->
+    <div class="label-card r d4">
+      <div style="width:70px;height:90px;background:#FAFAF8;border:1px solid #D8D5CE;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;gap:3px;box-shadow:1px 2px 8px rgba(0,0,0,.08);">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px;">
+          <div style="width:12px;height:12px;border:1px solid #C0BDB6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:6px;color:#8A8880;">30</div>
+          <div style="width:12px;height:12px;border:1px solid #C0BDB6;display:flex;align-items:center;justify-content:center;font-size:7px;color:#8A8880;position:relative;"><span style="position:absolute;font-size:10px;color:#8A8880;top:-3px;left:2px;">△</span></div>
+          <div style="width:12px;height:12px;border:1px solid #C0BDB6;border-radius:2px;display:flex;align-items:center;justify-content:center;"><div style="width:6px;height:2px;background:#8A8880;border-radius:1px;"></div></div>
+          <div style="width:12px;height:12px;border:1px solid #C0BDB6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:5px;color:#8A8880;">DRY</div>
+        </div>
+        <div style="width:36px;height:.5px;background:#D8D5CE;"></div>
+        <div style="font-family:'Montserrat';font-size:3.5px;letter-spacing:.08em;color:#A8A8A8;text-align:center;line-height:1.6;margin-top:2px;">100% Cotton<br>Mondri Collection</div>
+      </div>
+      <span class="label-card-name">Etiqueta de Cuidados</span>
+    </div>
+  </div>
+
+  <!-- Print techniques -->
+  <div class="print-grid">
+    <div class="pt r d1"><div class="pt-n">Serigrafia Fosca</div><div class="pt-d">Tinta de alta durabilidade, acabamento premium fosco. Padrão em todos os modelos da linha principal.</div></div>
+    <div class="pt r d2"><div class="pt-n">Bordado em Relevo</div><div class="pt-d">Fio prata metálico especial. Exclusivo para peças premium e edições limitadas da coleção.</div></div>
+    <div class="pt r d3"><div class="pt-n">Transfer DTF</div><div class="pt-d">Ideal para logos com detalhes finos. Perfeito para a versão navy com gradiente do símbolo.</div></div>
+    <div class="pt r d4"><div class="pt-n">Silicone 3D</div><div class="pt-d">Acabamento tátil e visual premium. Usado em peças exclusivas de drops e coleções especiais.</div></div>
+  </div>
+
+</div></section>
+
+<!-- BRAND VOICE -->
+<section id="voice"><div class="wrap">
+  <div class="sl r">07 — Declarações da Marca</div><h2 class="td r">O que a<br>MONDRI diz</h2>
+  <div class="vlist">
+    <div class="vi r"><div class="vi-bar"></div><div class="vi-t">Premium Global Store</div><div class="vi-s">Curadoria internacional de produtos de alto padrão</div></div>
+    <div class="vi r d1"><div class="vi-bar"></div><div class="vi-t">Selected Lifestyle</div><div class="vi-s">Um estilo de vida cuidadosamente escolhido</div></div>
+    <div class="vi r d2"><div class="vi-bar"></div><div class="vi-t">Modern Luxury Imports</div><div class="vi-s">Importação com propósito e identidade própria</div></div>
+    <div class="vi r d3"><div class="vi-bar"></div><div class="vi-t">Beyond Fashion</div><div class="vi-s">Uma marca que transcende o vestuário</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:3rem;" class="r">
+    <div style="padding:2rem;background:var(--layer);"><div style="font-size:.44rem;letter-spacing:.35em;color:var(--nhi);margin-bottom:1rem;text-transform:uppercase;">Fase 01</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--shi);margin-bottom:.8rem;">Fashion</div><div style="font-size:.65rem;color:var(--slo);line-height:1.75;font-weight:300;">Camisas, conjuntos, casacos, roupas importadas</div></div>
+    <div style="padding:2rem;background:var(--layer);"><div style="font-size:.44rem;letter-spacing:.35em;color:var(--nhi);margin-bottom:1rem;text-transform:uppercase;">Fase 02</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--shi);margin-bottom:.8rem;">Accessories</div><div style="font-size:.65rem;color:var(--slo);line-height:1.75;font-weight:300;">Acessórios, relógios, perfumes, bolsas</div></div>
+    <div style="padding:2rem;background:var(--layer);"><div style="font-size:.44rem;letter-spacing:.35em;color:var(--nhi);margin-bottom:1rem;text-transform:uppercase;">Fase 03</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--shi);margin-bottom:.8rem;">Tech</div><div style="font-size:.65rem;color:var(--slo);line-height:1.75;font-weight:300;">Eletrônicos, gadgets, acessórios tech</div></div>
+    <div style="padding:2rem;background:var(--layer);"><div style="font-size:.44rem;letter-spacing:.35em;color:var(--nhi);margin-bottom:1rem;text-transform:uppercase;">Fase 04</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--shi);margin-bottom:.8rem;">Ecosystem</div><div style="font-size:.65rem;color:var(--slo);line-height:1.75;font-weight:300;">App, membros, loja física, linha própria</div></div>
+  </div>
+</div></section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <svg viewBox="0 0 300 270" fill="none" class="cl-mark r"><defs><linearGradient id="cls" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#DCDFE5"/><stop offset="55%" stop-color="#9AA2AE"/><stop offset="100%" stop-color="#C4CAD2"/></linearGradient><linearGradient id="cln" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#264878"/><stop offset="100%" stop-color="#172E52"/></linearGradient><linearGradient id="clt" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#D8DDE4"/><stop offset="50%" stop-color="#B8BEC8"/><stop offset="100%" stop-color="#7A8290"/></linearGradient></defs><rect x="0" y="0" width="30" height="210" fill="url(#cls)"/><polygon points="30,0 102,0 150,180 116,180" fill="url(#cls)"/><polygon points="198,0 270,0 184,180 150,180" fill="url(#cln)"/><rect x="270" y="0" width="30" height="210" fill="url(#cln)"/><text x="150" y="242" font-family="'Montserrat',sans-serif" font-size="46" font-weight="300" letter-spacing="12" text-anchor="middle" fill="url(#clt)">MONDRI</text><line x1="36" y1="258" x2="88" y2="258" stroke="#3A5C88" stroke-width="0.8"/><text x="150" y="263" font-family="'Montserrat',sans-serif" font-size="9" font-weight="300" letter-spacing="6" text-anchor="middle" fill="#5A6880">COLLECTION</text><line x1="212" y1="258" x2="264" y2="258" stroke="#3A5C88" stroke-width="0.8"/></svg>
+  <div class="cl-rule r"></div>
+  <p class="cl-phrase r">"Luxo não é sobre preço.<br>É sobre pertencer a algo maior."</p>
+</section>
+
+<footer>
+  <span class="ftl">MONDRI COLLECTION — Brand Identity System</span>
+  <span class="ftr">© 2024 MONDRI · All Rights Reserved</span>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',window.scrollY>60));
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const hero=document.getElementById('hero'),hin=hero.querySelector('.hin');
+hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hin.style.cssText=`transform:translate(${x*8}px,${y*5}px);transition:transform .4s ease`;});
+hero.addEventListener('mouseleave',()=>{hin.style.cssText='transform:none;transition:transform .8s ease';});
+</script>
+</body>
+</html>
